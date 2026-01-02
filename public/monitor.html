@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  </head>
+
+  <body>
+    <a-scene>
+      <a-camera position="0 3 6" look-at="#enemy"></a-camera>
+
+      <a-sphere id="enemy" radius="0.4" color="red"></a-sphere>
+
+      <a-text id="hud" position="-1 2 -3" color="white" width="4"> </a-text>
+    </a-scene>
+
+    <script>
+      const socket = new WebSocket(`wss://${location.host}`);
+
+      socket.onmessage = (e) => {
+        const s = JSON.parse(e.data);
+
+        document.querySelector("#enemy").setAttribute("position", s.enemy);
+
+        document
+          .querySelector("#hud")
+          .setAttribute(
+            "value",
+            `❤️ ${s.health.toFixed(0)}\n⭐ ${s.score.toFixed(0)}`
+          );
+      };
+    </script>
+  </body>
+</html>
